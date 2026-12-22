@@ -60,3 +60,21 @@ $('generate-video').onclick=async()=>{
  catch(e){status.textContent=e.message||'Не удалось создать видео.';console.error(e);}
  finally{b.disabled=false;p.hidden=true;}
 };
+
+/* Preview actual export canvas, rather than a separate approximation. */
+const outputRenderers={era:renderEraPNG,poster:renderPosterPNG,collage:renderCollagePNG,note:renderNotePNG};
+const outputLabels={era:'Карточка эпохи',poster:'Кинопостер',collage:'12 месяцев',note:'Послание из 2027'};
+function openOutputPreview(format,save){
+ const dialog=document.createElement('dialog');dialog.className='output-dialog';
+ const title=document.createElement('h3');title.textContent=outputLabels[format];
+ const stage=document.createElement('div');stage.className='output-stage';
+ const status=document.createElement('p');status.setAttribute('role','status');
+ const close=document.createElement('button');close.textContent='Назад';close.onclick=()=>dialog.close();
+ const download=document.createElement('button');download.textContent='Сохранить';download.disabled=true;
+ dialog.append(title,stage,status,close,download);
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
+ async function refresh(){download.disabled=true;status.textContent='Подготавливаем предпросмотр…';try{const canvas=await outputRenderers[format]();stage.replaceChildren(canvas);status.textContent='';download.disabled=false;}catch(e){status.textContent='Не удалось подготовить изображение.';console.error(e);}}
+ download.onclick=async()=>{download.disabled=true;try{await save();status.textContent='Файл подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить файл.';}finally{download.disabled=false;}};
+ refresh();
+}
+for(const [id,format,save] of [['save-era','era',saveEraPNG],['save-poster','poster',savePosterPNG],['save-collage','collage',saveCollagePNG],['save-note-png','note',saveNotePNG],['note-save','note',saveNotePNG]])$(id).onclick=()=>openOutputPreview(format,save);
