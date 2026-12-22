@@ -35,3 +35,6 @@ $('save-era').onclick=async()=>{const b=$('save-era'),status=$('export-status');
 
 $('save-poster').style.marginTop='12px';
 $('save-poster').onclick=async()=>{const b=$('save-poster'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем кинопостер…';try{await savePosterPNG();status.textContent='Кинопостер подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить кинопостер. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
+
+$('save-collage').style.marginTop='12px';
+$('save-collage').onclick=async()=>{const b=$('save-collage'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем коллаж…';try{await saveCollagePNG();status.textContent='Коллаж подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить коллаж. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
