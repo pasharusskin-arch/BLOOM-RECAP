@@ -84,3 +84,5 @@
 #quiz[data-step="8"] .option{border-left:3px solid var(--chapter-accent)}
 #quiz[data-step="9"]{--chapter-accent:#363d2c}
 #quiz[data-step="9"] .option:not([aria-pressed=true]){background:#e5e9d5;border-color:#c9cfb4}
+
+#cover-picker p{font-size:13px;font-weight:700;margin:0 0 8px}.cover-thumbnails{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px;scroll-snap-type:x proximity}.cover-thumbnails button{flex:0 0 76px;min-width:0;padding:3px;border:1px solid #b9b0a7;background:transparent;color:var(--ink);scroll-snap-align:start}.cover-thumbnails button[aria-pressed=true]{outline:2px solid var(--wine);outline-offset:1px}.cover-thumbnails img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.cover-thumbnails span{display:block;font-size:10px;padding:5px 0}
