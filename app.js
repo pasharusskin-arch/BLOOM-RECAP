@@ -6,4 +6,17 @@ function render(){const [label,title,desc,max,opts]=questions[state.step];const 
 function sync(){$('next').disabled=!state.answers[state.step].length&&!(state.step===5&&state.custom.trim());}
 function advance(){if(state.step<8){state.step++;render();window.scrollTo(0,0);}else{state.result=calculateRecap(state.answers);show('archive');renderArchive();}}
 $('start').onclick=()=>{show('quiz');render();};$('back').onclick=()=>{if(state.step===0)show('home');else{state.step--;render();window.scrollTo(0,0);}};$('next').onclick=advance;
-initArchive();$('photo-back').onclick=()=>{show('quiz');render();};$('photo-next').onclick=()=>{state.result=calculateRecap(state.answers);const phrase=state.custom.trim()||questions[5][4][state.answers[5][0]]||'';$('reveal-line').textContent='2026. '+phrase;$('era-name').textContent=state.result.past?.name||'';show('reveal');};$('reveal-next').onclick=()=>{show('archive');};
+initArchive();$('photo-back').onclick=()=>{show('quiz');render();};$('photo-next').onclick=()=>{state.result=calculateRecap(state.answers);const phrase=state.custom.trim()||questions[5][4][state.answers[5][0]]||'';$('reveal-line').textContent='2026. '+phrase;$('era-name').textContent=state.result.past?.name||'';show('reveal');};$('reveal-next').onclick=()=>{renderResults();show('era-result');};
+
+function renderResults(){
+ const {past,future}=state.result;
+ const p=ERA_LIBRARY[past.id],n=ERA_LIBRARY[future.id];
+ $('result-name').textContent=past.name;$('result-description').textContent=p[0];$('story-title').textContent=p[6];
+ const genre=questions[0][4][state.answers[0][0]][0];
+ const fields=[['Жанр',genre],['Сюжет',p[1]],['Суперспособность',p[2]],['Побочный эффект',p[3]],['Открытие',p[4]],['Зона роста',p[5]],['Следующая эпоха',future.name],['Девиз',p[8]]];
+ $('story-details').replaceChildren();for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;$('story-details').append(dt,dd);}
+ const wishes=state.answers[8];const direct=wishes.some(i=>ERA_MAP[8][i][0]===ERA_IDS.indexOf(future.id));const secondary=wishes.some(i=>ERA_MAP[8][i][1]===ERA_IDS.indexOf(future.id));
+ $('note-message').textContent=n[7][direct?0:secondary?1:2];$('note-motto').textContent=n[8];$('next-era').textContent=future.name;
+}
+$('details-next').onclick=()=>show('details');$('details-back').onclick=()=>show('era-result');$('note-next').onclick=()=>show('note');$('note-back').onclick=()=>show('details');
+$('note-save').onclick=()=>{const text=[$('note-message').textContent,$('note-motto').textContent,$('next-era').textContent].join('\n\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2027.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('note-status').textContent='Послание подготовлено к сохранению.';};
