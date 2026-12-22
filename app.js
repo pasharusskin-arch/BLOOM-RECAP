@@ -84,3 +84,21 @@ function openOutputPreview(format,save){
  refresh();
 }
 for(const [id,format,save] of [['save-era','era',saveEraPNG],['save-poster','poster',savePosterPNG],['save-collage','collage',saveCollagePNG],['save-note-png','note',saveNotePNG],['note-save','note',saveNotePNG]])$(id).onclick=()=>openOutputPreview(format,save);
+
+/* Video crop controls, with a frame rendered by the actual video engine. */
+const videoCropButton=document.createElement('button');
+videoCropButton.type='button';videoCropButton.id='video-crop-button';videoCropButton.textContent='Настроить кадры видео';
+$('generate-video').before(videoCropButton);
+videoCropButton.onclick=()=>{
+ const dialog=document.createElement('dialog');dialog.className='output-dialog';
+ const title=document.createElement('h3');title.textContent='Кадры видеоролика';
+ const stage=document.createElement('div');stage.className='output-stage';
+ const edits=document.createElement('div');edits.className='output-edits';
+ const status=document.createElement('p');status.setAttribute('role','status');
+ const close=document.createElement('button');close.textContent='Готово';close.onclick=()=>dialog.close();
+ const ratios={cinema:1080/1920,editorial:810/1200,analog:870/1160,afterhours:1,minimal:760/1000};
+ let active=photoArchive.findIndex(Boolean),revision=0;
+ async function refresh(){const version=++revision;status.textContent='Подготавливаем кадр…';try{const data=await prepareVideoFrames();if(version!==revision||!dialog.open)return;const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;drawRecapFrame(canvas.getContext('2d'),active<0?2.5:2.5+active,data);stage.replaceChildren(canvas);status.textContent='';}catch(e){status.textContent='Не удалось показать кадр.';}}
+ for(let i=0;i<12;i++){const b=document.createElement('button');b.textContent=MONTHS[i];b.disabled=!photoArchive[i];b.onclick=()=>{active=i;refresh();editOutputPhoto('video',i,ratios[state.style],refresh);};edits.append(b);}
+ dialog.append(title,stage,edits,status,close);dialog.onclose=()=>{revision++;dialog.remove();};document.body.append(dialog);dialog.showModal();refresh();
+};
