@@ -6,4 +6,4 @@ function render(){const [label,title,desc,max,opts]=questions[state.step];const 
 function sync(){$('next').disabled=!state.answers[state.step].length&&!(state.step===5&&state.custom.trim());}
 function advance(){if(state.step<8){state.step++;render();window.scrollTo(0,0);}else{state.result=calculateRecap(state.answers);show('archive');renderArchive();}}
 $('start').onclick=()=>{show('quiz');render();};$('back').onclick=()=>{if(state.step===0)show('home');else{state.step--;render();window.scrollTo(0,0);}};$('next').onclick=advance;
-initArchive();$('photo-back').onclick=()=>{show('quiz');render();};$('photo-next').onclick=()=>{$('photo-status').textContent='Фотоархив готов. Раскрытие истории будет подключено в v0.5.';};
+initArchive();$('photo-back').onclick=()=>{show('quiz');render();};$('photo-next').onclick=()=>{state.result=calculateRecap(state.answers);const phrase=state.custom.trim()||questions[5][4][state.answers[5][0]]||'';$('reveal-line').textContent='2026. '+phrase;$('era-name').textContent=state.result.past?.name||'';show('reveal');};$('reveal-next').onclick=()=>{show('archive');};
