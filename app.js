@@ -32,10 +32,10 @@ function renderPreview(){
  $('preview-photo').replaceChildren();const photo=coverPhoto();if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);$('preview-photo').append(img);}
  let picker=$('cover-picker');if(!picker){picker=document.createElement('section');picker.id='cover-picker';$('recap-preview').before(picker);}
  picker.replaceChildren();const available=photoArchive.map((p,i)=>p?i:null).filter(i=>i!==null);picker.hidden=!available.length;
- if(available.length){if(!available.includes(state.coverIndex))state.coverIndex=available[0];const title=document.createElement('p');title.textContent='Фото для обложки';picker.append(title);const row=document.createElement('div');row.className='cover-thumbnails';for(const i of available){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',MONTHS[i]);b.setAttribute('aria-pressed',String(i===state.coverIndex));const img=document.createElement('img');img.src=photoArchive[i].url;img.alt='';const label=document.createElement('span');label.textContent=MONTHS[i];b.append(img,label);b.onclick=()=>{state.coverIndex=i;renderPreview();};row.append(b);}picker.append(row);}
- $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';const mini=document.createElement('span');mini.className='style-mini';mini.dataset.style=id;mini.style.setProperty('--mini-bg',s.background);mini.style.setProperty('--mini-fg',s.foreground);mini.style.setProperty('--mini-accent',s.accent);mini.style.fontFamily=s.font;const pic=document.createElement('span');pic.className='style-mini-photo';if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);pic.append(img);}const year=document.createElement('span');year.className='style-mini-year';year.textContent='2026';mini.append(pic,year);const label=document.createElement('span');label.textContent=s.name;b.append(mini,label);b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();};$('style-options').append(b);}
+ if(available.length){if(!available.includes(state.coverIndex))state.coverIndex=available[0];const title=document.createElement('p');title.textContent='Фото для обложки';picker.append(title);const row=document.createElement('div');row.className='cover-thumbnails';for(const i of available){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',MONTHS[i]);b.setAttribute('aria-pressed',String(i===state.coverIndex));const img=document.createElement('img');img.src=photoArchive[i].url;img.alt='';const label=document.createElement('span');label.textContent=MONTHS[i];b.append(img,label);b.onclick=()=>{state.coverIndex=i;renderPreview();renderInlineCrops();};row.append(b);}picker.append(row);}
+ $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';const mini=document.createElement('span');mini.className='style-mini';mini.dataset.style=id;mini.style.setProperty('--mini-bg',s.background);mini.style.setProperty('--mini-fg',s.foreground);mini.style.setProperty('--mini-accent',s.accent);mini.style.fontFamily=s.font;const pic=document.createElement('span');pic.className='style-mini-photo';if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);pic.append(img);}const year=document.createElement('span');year.className='style-mini-year';year.textContent='2026';mini.append(pic,year);const label=document.createElement('span');label.textContent=s.name;b.append(mini,label);b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();renderInlineCrops();};$('style-options').append(b);}
 }
-$('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
+$('preview-next').onclick=()=>{renderPreview();show('preview');renderInlineCrops();};$('preview-back').onclick=()=>show('note');
 
 $('save-era').onclick=async()=>{const b=$('save-era'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем изображение…';try{await saveEraPNG();status.textContent='Карточка подготовлена к сохранению.';}catch(e){status.textContent='Не удалось сохранить карточку. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
 
@@ -75,7 +75,7 @@ function openOutputPreview(format,save){
  const eraRatios={cinema:1080/1920,editorial:820/850,analog:820/900,afterhours:820/780,minimal:700/470};
  const indices=format==='collage'?photoArchive.map((p,i)=>p?i:null).filter(i=>i!==null):format==='note'?[]:[photoArchive[state.coverIndex]?state.coverIndex:photoArchive.findIndex(Boolean)].filter(i=>i>=0);
  const ratio=format==='collage'?316/346:format==='poster'?1080/1000:eraRatios[state.style];
- for(const i of indices){const b=document.createElement('button');b.type='button';b.textContent=format==='collage'?MONTHS[i]:'Кадрировать обложку';b.onclick=()=>editOutputPhoto(format,i,ratio,refresh);edits.append(b);}
+ for(const i of (format==='collage'?[]:indices)){const b=document.createElement('button');b.type='button';b.textContent=format==='collage'?MONTHS[i]:'Кадрировать обложку';b.onclick=()=>editOutputPhoto(format,i,ratio,refresh);edits.append(b);}
  dialog.append(title,stage,edits,status,close,download);
  dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
  async function refresh(){download.disabled=true;status.textContent='Подготавливаем предпросмотр…';try{const canvas=await outputRenderers[format]();stage.replaceChildren(canvas);status.textContent='';download.disabled=false;}catch(e){status.textContent='Не удалось подготовить изображение.';console.error(e);}}
@@ -102,3 +102,20 @@ videoCropButton.onclick=()=>{
  for(let i=0;i<12;i++){const b=document.createElement('button');b.textContent=MONTHS[i];b.disabled=!photoArchive[i];b.onclick=()=>{active=i;refresh();editOutputPhoto('video',i,ratios[state.style],refresh);};edits.append(b);}
  dialog.append(title,stage,edits,status,close);dialog.onclose=()=>{revision++;dialog.remove();};document.body.append(dialog);dialog.showModal();refresh();
 };
+
+let inlineFormat='video';
+function renderInlineCrops(){
+ let box=$('inline-crops');if(!box){box=document.createElement('section');box.id='inline-crops';$('recap-preview').after(box);}
+ box.replaceChildren();box.hidden=!photoArchive.some(Boolean);if(box.hidden)return;
+ const title=document.createElement('h3');title.textContent='Кадрирование фотографий';
+ const select=document.createElement('select');select.setAttribute('aria-label','Формат кадрирования');
+ for(const [id,label] of [['video','Видеоролик'],['collage','Коллаж'],['era','Карточка эпохи'],['poster','Кинопостер']]){const o=document.createElement('option');o.value=id;o.textContent=label;select.append(o);}
+ select.value=inlineFormat;select.onchange=()=>{inlineFormat=select.value;renderInlineCrops();};
+ const grid=document.createElement('div');grid.className='crop-grid';
+ const ratios={video:{cinema:1080/1920,editorial:810/1200,analog:870/1160,afterhours:1,minimal:760/1000},era:{cinema:1080/1920,editorial:820/850,analog:820/900,afterhours:820/780,minimal:700/470}};
+ const format=inlineFormat,ratio=format==='collage'?316/346:format==='poster'?1080/1000:ratios[format][state.style];
+ const indices=format==='era'||format==='poster'?[state.coverIndex??photoArchive.findIndex(Boolean)]:photoArchive.map((p,i)=>p?i:-1).filter(i=>i>=0);
+ for(const i of indices){if(!photoArchive[i])continue;const b=document.createElement('button');b.type='button';const img=document.createElement('img');const p=outputPhoto(format,i);img.src=p.url;img.alt='';img.style.aspectRatio=String(ratio);applyPhotoCrop(img,p);b.append(img,document.createTextNode(MONTHS[i]));b.onclick=()=>editOutputPhoto(format,i,ratio,()=>{renderInlineCrops();});grid.append(b);}
+ box.append(title,select,grid);
+}
+$('generate-video').parentNode.prepend($('generate-video'));
