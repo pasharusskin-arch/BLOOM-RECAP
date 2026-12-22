@@ -26,7 +26,7 @@ function renderPreview(){
  const preset=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],card=$('recap-preview');
  card.dataset.layout=preset.layout;card.style.setProperty('--card-bg',preset.background);card.style.setProperty('--card-fg',preset.foreground);card.style.setProperty('--card-accent',preset.accent);card.style.setProperty('--card-font',preset.font);
  $('preview-era').textContent=state.result.past.name;$('preview-description').textContent=p[0];$('preview-motto').textContent=p[8];
- $('preview-photo').replaceChildren();const photo=photoArchive.find(Boolean);if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';img.style.objectPosition=photo.x+'% '+photo.y+'%';$('preview-photo').append(img);}
+ $('preview-photo').replaceChildren();const photo=photoArchive.find(Boolean);if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);$('preview-photo').append(img);}
  $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';b.textContent=s.name;b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();};$('style-options').append(b);}
 }
 $('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
