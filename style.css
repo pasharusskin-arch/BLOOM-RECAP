@@ -4,3 +4,23 @@
 .reveal{background:#211b1d;color:var(--paper);justify-content:space-between;animation:cinema-in .7s ease both}.reveal-copy{margin:auto 0;overflow-wrap:anywhere}.reveal-copy #reveal-line{font-size:clamp(28px,8vw,46px);line-height:1.12;letter-spacing:-.04em;animation:credit-in .8s .5s both}.reveal-copy #reveal-ending{font-size:18px;line-height:1.4;animation:credit-in .8s 1.5s both}#era-reveal{border-top:1px solid #ffffff55;margin-top:32px;padding-top:24px;animation:credit-in 1s 2.5s both}#era-name{font-size:clamp(40px,11vw,70px);line-height:.95;letter-spacing:-.06em;margin:12px 0;color:var(--lime)}.reveal footer{animation:credit-in .6s 3.2s both}@keyframes cinema-in{from{opacity:0;background:#000}to{opacity:1;background:#211b1d}}@keyframes credit-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.reveal,.reveal-copy #reveal-line,.reveal-copy #reveal-ending,#era-reveal,.reveal footer{animation:none}}
 
 #era-result{background:var(--wine)}#era-result>div,#note>div{margin:auto 0;min-width:0}#result-name{font-size:clamp(42px,12vw,76px);line-height:.95;letter-spacing:-.065em;margin:20px 0;color:var(--lime);overflow-wrap:anywhere}#result-description{font-size:22px;line-height:1.4;max-width:28ch}#details{background:var(--paper)}#story-title{font-size:clamp(30px,8vw,46px);overflow-wrap:anywhere}#story-details{margin:28px 0}#story-details dt{border-top:1px solid #b9b0a7;padding-top:14px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}#story-details dd{margin:8px 0 18px;font-size:19px;line-height:1.35;overflow-wrap:anywhere}#note{background:var(--ink)}#note .back{color:var(--paper)}#note-message{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,8vw,48px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}#note-motto{border-top:1px solid #ffffff55;padding-top:22px;font-size:19px;line-height:1.4}#next-era{color:var(--lime);font-size:12px;letter-spacing:.13em;font-weight:700}#note-status{min-height:1.5em}
+
+#style-options{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}.style-choice{min-height:48px}#preview-next{margin-top:12px}
+#recap-preview{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:460px;aspect-ratio:9/16;padding:clamp(16px,5vw,28px);background:var(--card-bg);color:var(--card-fg);overflow:hidden;overflow-wrap:anywhere}
+#recap-preview .eyebrow{position:relative;z-index:1;margin:0 0 16px;font-size:10px}
+#preview-photo{overflow:hidden;min-height:100px;background:linear-gradient(145deg,var(--card-accent),var(--card-bg))}
+#preview-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#recap-preview #preview-era{font-family:var(--card-font);font-size:clamp(28px,8vw,48px);line-height:1;letter-spacing:-.045em;margin:18px 0 10px}
+#preview-description{font-size:16px;line-height:1.35;margin:0 0 18px}
+#preview-motto{font-size:13px;line-height:1.4;margin:auto 0 0;padding-top:14px;border-top:1px solid currentColor}
+#recap-preview[data-layout=cinema]{background:#211b1d;color:#f2eee5;justify-content:flex-end}
+#recap-preview[data-layout=cinema] #preview-photo{position:absolute;inset:0;z-index:-2;opacity:.72;background:linear-gradient(145deg,#651e35,#211b1d)}
+#recap-preview[data-layout=cinema]::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#211b1d88,transparent 25%,#211b1df5 76%)}
+#recap-preview[data-layout=cinema] .eyebrow{margin-bottom:auto}
+#recap-preview[data-layout=cinema] #preview-era{color:var(--card-accent);font-weight:400}
+#recap-preview[data-layout=cinema] #preview-motto{margin-top:10px}
+#recap-preview[data-layout=editorial]{border:1px solid #211b1d}
+#recap-preview[data-layout=editorial] #preview-photo{order:2;aspect-ratio:4/5;width:80%;align-self:flex-end;margin:8px 0 16px}
+#recap-preview[data-layout=editorial] #preview-era{order:1;border-top:2px solid currentColor;padding-top:12px;font-weight:400}
+#recap-preview[data-layout=editorial] #preview-description{order:3}
+#recap-preview[data-layout=editorial] #preview-motto{order:4;color:var(--card-accent)}
