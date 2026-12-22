@@ -22,11 +22,17 @@ $('details-next').onclick=()=>show('details');$('details-back').onclick=()=>show
 $('note-save').onclick=()=>{const text=[$('note-message').textContent,$('note-motto').textContent,$('next-era').textContent].join('\n\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2027.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('note-status').textContent='Послание подготовлено к сохранению.';};
 
 state.style='cinema';
+state.coverIndex=null;
+function coverPhoto(){return photoArchive[state.coverIndex]||photoArchive.find(Boolean);}
+
 function renderPreview(){
  const preset=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],card=$('recap-preview');
  card.dataset.layout=preset.layout;card.style.setProperty('--card-bg',preset.background);card.style.setProperty('--card-fg',preset.foreground);card.style.setProperty('--card-accent',preset.accent);card.style.setProperty('--card-font',preset.font);
  $('preview-era').textContent=state.result.past.name;$('preview-description').textContent=p[0];$('preview-motto').textContent=p[8];
- $('preview-photo').replaceChildren();const photo=photoArchive.find(Boolean);if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);$('preview-photo').append(img);}
+ $('preview-photo').replaceChildren();const photo=coverPhoto();if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';applyPhotoCrop(img,photo);$('preview-photo').append(img);}
+ let picker=$('cover-picker');if(!picker){picker=document.createElement('section');picker.id='cover-picker';$('recap-preview').before(picker);}
+ picker.replaceChildren();const available=photoArchive.map((p,i)=>p?i:null).filter(i=>i!==null);picker.hidden=!available.length;
+ if(available.length){if(!available.includes(state.coverIndex))state.coverIndex=available[0];const title=document.createElement('p');title.textContent='Фото для обложки';picker.append(title);const row=document.createElement('div');row.className='cover-thumbnails';for(const i of available){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',MONTHS[i]);b.setAttribute('aria-pressed',String(i===state.coverIndex));const img=document.createElement('img');img.src=photoArchive[i].url;img.alt='';const label=document.createElement('span');label.textContent=MONTHS[i];b.append(img,label);b.onclick=()=>{state.coverIndex=i;renderPreview();};row.append(b);}picker.append(row);}
  $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';b.textContent=s.name;b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();};$('style-options').append(b);}
 }
 $('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
