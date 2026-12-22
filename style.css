@@ -137,7 +137,7 @@
 #quiz[data-step="2"] .options,#quiz[data-step="4"] .options{grid-template-columns:repeat(3,minmax(0,1fr))}
 #quiz[data-step="6"] .option strong{font-size:13px}
 #quiz textarea{height:48px;min-height:48px;resize:none;font-size:16px!important;padding:6px!important}
-#quiz[data-step="1"] footer{display:none}
+#quiz[data-step="1"] footer{display:block}
 #quiz #status{margin:3px 0;font-size:11px}
 #archive #month-grid{gap:5px 8px;margin:10px 0}
 #archive .month-cell h3{margin:0 0 3px;font-size:10px}
