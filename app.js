@@ -38,3 +38,8 @@ $('save-poster').onclick=async()=>{const b=$('save-poster'),status=$('export-sta
 
 $('save-collage').style.marginTop='12px';
 $('save-collage').onclick=async()=>{const b=$('save-collage'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем коллаж…';try{await saveCollagePNG();status.textContent='Коллаж подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить коллаж. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
+
+$('save-note-png').style.marginTop='12px';
+async function exportNoteFrom(button,status){button.disabled=true;status.textContent='Подготавливаем послание…';try{await saveNotePNG();status.textContent='Послание подготовлено к сохранению.';}catch(e){status.textContent='Не удалось сохранить послание. Попробуй ещё раз.';console.error(e);}finally{button.disabled=false;}}
+$('save-note-png').onclick=()=>exportNoteFrom($('save-note-png'),$('export-status'));
+$('note-save').onclick=()=>exportNoteFrom($('note-save'),$('note-status'));
