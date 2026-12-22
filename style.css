@@ -42,3 +42,5 @@
 #recap-preview[data-layout=minimal] #preview-description{order:3;max-width:26ch}
 #recap-preview[data-layout=minimal] #preview-motto{order:4;border-top:1px solid #ddd;color:#555}
 #recap-preview[data-layout=minimal] #preview-photo:empty{display:none}
+
+#generate-video{margin-top:12px}#video-progress{width:100%;margin-top:16px;accent-color:var(--wine)}#video-preview{display:block;width:100%;max-height:70dvh;background:var(--ink);margin-top:16px}#video-download{display:block;padding:18px;margin-top:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}#video-status{overflow-wrap:anywhere}
