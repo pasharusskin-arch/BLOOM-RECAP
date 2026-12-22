@@ -63,3 +63,21 @@ function openCropEditor(index,onSave,ratio=316/346,target=photoArchive[index]){
  for(const [label,action] of [['Сбросить',()=>{Object.assign(draft,{x:50,y:50,zoom:1});refresh();}],['Отмена',()=>dialog.close()],['Готово',()=>{Object.assign(target,draft);dialog.close();onSave();}]]){const b=document.createElement('button');b.textContent=label;b.style.cssText='padding:10px;margin:4px;border:1px solid #211b1d;background:#d7e49b;color:#211b1d';b.onclick=action;dialog.append(b);}
  dialog.onclose=()=>dialog.remove();document.body.append(dialog);refresh();dialog.showModal();
 }
+
+/* Independent crop settings for each output, style and month. */
+const outputCrops=new Map();
+function outputPhoto(format,index,style=state.style){
+ const original=photoArchive[index];if(!original)return null;
+ const key=JSON.stringify([format,style,index]);
+ let crop=outputCrops.get(key);
+ if(!crop||crop.url!==original.url){crop={...original};outputCrops.set(key,crop);}
+ return crop;
+}
+function outputCover(format){
+ const index=photoArchive[state.coverIndex]?state.coverIndex:photoArchive.findIndex(Boolean);
+ return index<0?null:outputPhoto(format,index);
+}
+function editOutputPhoto(format,index,ratio,onSave){
+ const crop=outputPhoto(format,index);
+ if(crop)openCropEditor(index,onSave,ratio,crop);
+}
