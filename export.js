@@ -9,3 +9,19 @@ if(state.style==='editorial'||state.style==='minimal'){y=canvasText(ctx,state.re
 else{if(state.style!=='cinema'&&photo){const h=state.style==='analog'?900:780;ctx.fillStyle=state.style==='analog'?'#f4e9d8':s.accent;ctx.fillRect(110,y,860,h+60);await canvasPhoto(ctx,photo,130,y+20,820,h);y+=h+100;}y=canvasText(ctx,state.result.past.name,72,y,936,92,state.style==='cinema'?s.accent:s.foreground,s.font,1.05)+36;}
 canvasText(ctx,p[0],72,y,936,46,s.foreground,'Arial',1.3);ctx.strokeStyle=s.accent;ctx.beginPath();ctx.moveTo(72,1740);ctx.lineTo(1008,1740);ctx.stroke();canvasText(ctx,p[8],72,1770,936,36,s.foreground,'Arial',1.2);return c;}
 async function saveEraPNG(){const c=await renderEraPNG();const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-ERA.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+
+async function renderPosterPNG(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],photo=photoArchive.find(Boolean);
+ ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,1920);
+ if(photo){await canvasPhoto(ctx,photo,0,0,1080,1000);const g=ctx.createLinearGradient(0,600,0,1000);g.addColorStop(0,'transparent');g.addColorStop(1,s.background);ctx.fillStyle=g;ctx.fillRect(0,600,1080,400);}
+ else{ctx.fillStyle=s.accent;ctx.globalAlpha=.16;ctx.fillRect(72,180,936,680);ctx.globalAlpha=1;}
+ ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,120);canvasText(ctx,'BLOOM / RECAP • A YEAR IN MY LIFE',72,48,936,30,s.foreground,'Arial');
+ let y=canvasText(ctx,'2026.',72,1020,936,190,s.foreground,s.font,1)+20;
+ y=canvasText(ctx,p[6],72,y,936,62,s.foreground,s.font,1.12)+30;
+ const phrase=state.custom.trim()||questions[5][4][state.answers[5][0]]||'';
+ y=canvasText(ctx,phrase,72,y,936,38,s.foreground,'Arial',1.25);
+ ctx.strokeStyle=s.accent;ctx.beginPath();ctx.moveTo(72,1690);ctx.lineTo(1008,1690);ctx.stroke();
+ canvasText(ctx,questions[0][4][state.answers[0][0]][0]+' / '+state.result.past.name,72,1720,936,34,s.foreground,'Arial',1.2);
+ canvasText(ctx,'COMING IN 2027 / '+state.result.future.name,72,1830,936,26,s.foreground,'Arial');return c;
+}
+async function savePosterPNG(){const c=await renderPosterPNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-POSTER.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
