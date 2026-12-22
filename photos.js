@@ -39,7 +39,7 @@ function renderArchive(){
  else{preview.textContent=EMPTY_MONTHS[i%EMPTY_MONTHS.length];}
  preview.onclick=()=>input.click();input.onchange=async()=>{if(!input.files.length)return;try{await setMonthPhoto(i,input.files[0]);renderArchive();}catch(e){document.getElementById('photo-status').textContent=e.message;}};
  cell.append(preview,input);
- if(photo){preview.onclick=()=>openCropEditor(i,renderArchive);const edit=document.createElement('button');edit.type='button';edit.textContent='Кадрировать';edit.style.cssText='width:100%;padding:8px 0;border:0;background:none;color:inherit;font-size:12px';edit.onclick=()=>openCropEditor(i,renderArchive);const replace=edit.cloneNode();replace.textContent='Заменить';replace.onclick=()=>input.click();const remove=edit.cloneNode();remove.textContent='Удалить';remove.onclick=()=>{removeMonthPhoto(i);renderArchive();};cell.append(edit,replace,remove);}
+ if(photo){const replace=document.createElement('button');replace.type='button';replace.textContent='Заменить';replace.style.cssText='width:100%;padding:8px 0;border:0;background:none;color:inherit;font-size:12px';replace.onclick=()=>input.click();cell.append(replace);}
  grid.append(cell);
  });
 }
