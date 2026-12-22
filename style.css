@@ -59,3 +59,28 @@
 #quiz footer>button{min-height:48px;padding:14px 16px}
 #quiz #status:empty{display:none}
 @media(max-width:380px){#quiz{padding-left:16px;padding-right:16px}#quiz .option{font-size:14px}}
+
+/* Editorial chapters — one visual language, nine distinct rhythms. */
+#quiz{--chapter-accent:var(--wine);--chapter-wash:#e8dfd3}
+#quiz .eyebrow{color:var(--chapter-accent);display:flex;align-items:center;gap:10px}
+#quiz .eyebrow::before{content:'';width:22px;height:2px;background:currentColor;flex:none}
+#quiz .progress i{background:var(--chapter-accent);transition:width .25s ease}
+#quiz .option{position:relative;transition:background .18s,color .18s,border-color .18s}
+#quiz .option[aria-pressed=true]{background:var(--chapter-accent);border-color:var(--chapter-accent);color:#fff}
+#quiz[data-step="1"] .option{border-top:3px solid var(--chapter-accent)}
+#quiz[data-step="2"]{--chapter-accent:#414d3d;--chapter-wash:#e0e4d7}
+#quiz[data-step="2"] .option:not([aria-pressed=true]){background:var(--chapter-wash);border-color:transparent}
+#quiz[data-step="3"] .option strong{font-size:clamp(28px,8vw,42px);letter-spacing:-.06em;line-height:1}
+#quiz[data-step="4"]{--chapter-accent:#51405b}
+#quiz[data-step="4"] .option:not([aria-pressed=true]){background:linear-gradient(125deg,#e4d8e1,#f2eee5);border-color:#c9bdc8}
+#quiz[data-step="4"] .option:nth-child(3n+2):not([aria-pressed=true]){background:linear-gradient(125deg,#e2e5cf,#f2eee5)}
+#quiz[data-step="4"] .option:nth-child(3n):not([aria-pressed=true]){background:linear-gradient(125deg,#e9d4c8,#f2eee5)}
+#quiz[data-step="5"]{--chapter-accent:#46535c}
+#quiz[data-step="5"] .option{border-width:0 0 1px}
+#quiz[data-step="6"] .option strong{font-family:Georgia,serif;font-weight:400;font-size:17px}
+#quiz[data-step="7"]{--chapter-accent:#46513b}
+#quiz[data-step="7"] .option{border-style:dashed}
+#quiz[data-step="8"]{--chapter-accent:#651e35}
+#quiz[data-step="8"] .option{border-left:3px solid var(--chapter-accent)}
+#quiz[data-step="9"]{--chapter-accent:#363d2c}
+#quiz[data-step="9"] .option:not([aria-pressed=true]){background:#e5e9d5;border-color:#c9cfb4}
