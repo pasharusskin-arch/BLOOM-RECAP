@@ -42,3 +42,17 @@ async function renderCollagePNG(){
  canvasText(ctx,'A YEAR IN MY LIFE / '+state.result.past.name,48,1840,984,26,s.foreground,'Arial');return c;
 }
 async function saveCollagePNG(){const c=await renderCollagePNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-12-MONTHS.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+
+async function renderNotePNG(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.future.id];
+ ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,1920);
+ canvasText(ctx,'BLOOM / RECAP',80,80,920,30,s.foreground,'Arial');
+ canvasText(ctx,'A note from 2027.',80,250,920,78,s.foreground,s.font,1.1);
+ ctx.strokeStyle=s.accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(80,460);ctx.lineTo(1000,460);ctx.stroke();
+ const message=document.getElementById('note-message').textContent;
+ canvasText(ctx,message,80,590,920,68,s.foreground,s.font,1.25);
+ canvasText(ctx,p[8],80,1450,920,44,s.foreground,'Arial',1.25);
+ canvasText(ctx,'COMING IN 2027 / '+state.result.future.name,80,1760,920,32,s.foreground,'Arial');
+ return c;
+}
+async function saveNotePNG(){const c=await renderNotePNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2027-NOTE.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
