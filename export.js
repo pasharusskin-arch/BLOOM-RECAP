@@ -46,18 +46,26 @@ async function renderPosterPNG(){
 async function savePosterPNG(){const c=await renderPosterPNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-POSTER.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
 async function renderCollagePNG(){
- const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style];
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],mode=state.style;
  ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,1920);
- canvasText(ctx,'BLOOM / RECAP — 2026',48,48,984,28,s.foreground,'Arial');
- canvasText(ctx,'12 months. 12 frames.',48,104,984,66,s.foreground,s.font);
+ canvasText(ctx,'BLOOM / RECAP',48,42,700,25,s.foreground,'Arial');
+ ctx.textAlign='right';ctx.font='bold 54px Arial';ctx.fillStyle=s.accent;ctx.fillText('2026',1032,90);ctx.textAlign='left';
+ canvasText(ctx,'12 months. 12 frames.',48,108,984,66,s.foreground,s.font);
+ ctx.fillStyle=s.accent;ctx.fillRect(48,198,984,2);
  const w=316,h=346,gap=18;
  for(let i=0;i<12;i++){
  const x=48+(i%3)*(w+gap),y=230+Math.floor(i/3)*390;
- canvasText(ctx,MONTHS[i],x,y,w,24,s.foreground,'Arial');
+ const num=String(i+1).padStart(2,'0');
+ ctx.font='bold 21px Arial';ctx.fillStyle=s.accent;ctx.fillText(num,x,y+23);
+ canvasText(ctx,MONTHS[i],x+42,y,w-42,24,s.foreground,mode==='editorial'?s.font:'Arial');
  ctx.fillStyle=s.accent;ctx.globalAlpha=.16;ctx.fillRect(x,y+34,w,h);ctx.globalAlpha=1;
  if(photoArchive[i])await canvasPhoto(ctx,outputPhoto('collage',i),x,y+34,w,h);
- else canvasText(ctx,EMPTY_MONTHS[i%EMPTY_MONTHS.length],x+20,y+150,w-40,25,s.foreground,s.font,1.3);
+ else {ctx.fillStyle=s.accent;ctx.globalAlpha=.35;ctx.fillRect(x+20,y+65,38,2);ctx.globalAlpha=1;canvasText(ctx,EMPTY_MONTHS[i%EMPTY_MONTHS.length],x+20,y+150,w-40,25,s.foreground,s.font,1.3);}
+ if(mode==='analog'||mode==='afterhours'){ctx.strokeStyle=mode==='analog'?s.foreground:s.accent;ctx.lineWidth=mode==='analog'?6:2;ctx.strokeRect(x+3,y+37,w-6,h-6);}
+ if(mode==='cinema'){ctx.fillStyle=s.background;for(let j=0;j<5;j++)ctx.fillRect(x+8+j*61,y+37,20,5);}
+ if(mode==='editorial'){ctx.fillStyle=s.foreground;ctx.fillRect(x,y+29,w,1);}
  }
+ ctx.fillStyle=s.accent;ctx.fillRect(48,1810,984,2);
  canvasText(ctx,'A YEAR IN MY LIFE / '+state.result.past.name,48,1840,984,26,s.foreground,'Arial');return c;
 }
 async function saveCollagePNG(){const c=await renderCollagePNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-12-MONTHS.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
