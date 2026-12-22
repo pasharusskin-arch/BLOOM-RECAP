@@ -73,13 +73,22 @@ async function saveCollagePNG(){const c=await renderCollagePNG();const blob=awai
 async function renderNotePNG(){
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.future.id];
  ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,1920);
- canvasText(ctx,'BLOOM / RECAP',80,80,920,30,s.foreground,'Arial');
- canvasText(ctx,'A note from 2027.',80,250,920,78,s.foreground,s.font,1.1);
- ctx.strokeStyle=s.accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(80,460);ctx.lineTo(1000,460);ctx.stroke();
+ canvasText(ctx,'BLOOM / RECAP',80,80,920,28,s.foreground,'Arial');
+ ctx.fillStyle=s.accent;ctx.fillRect(80,145,920,2);
+ canvasText(ctx,'A note from',80,205,920,76,s.foreground,s.font,1.1);
+ canvasText(ctx,'2027.',80,310,920,156,s.accent,s.font,1.05);
+ ctx.fillStyle=s.accent;ctx.fillRect(80,510,72,5);
  const message=document.getElementById('note-message').textContent;
- canvasText(ctx,message,80,590,920,68,s.foreground,s.font,1.25);
- canvasText(ctx,p[8],80,1450,920,44,s.foreground,'Arial',1.25);
- canvasText(ctx,'COMING IN 2027 / '+state.result.future.name,80,1760,920,32,s.foreground,'Arial');
+ let size=68;ctx.font=size+'px '+s.font;
+ while(wrapCanvas(ctx,message,920).length*size*1.25>650&&size>38){size-=2;ctx.font=size+'px '+s.font;}
+ const end=canvasText(ctx,message,80,590,920,size,s.foreground,s.font,1.25);
+ const mottoY=Math.max(1110,end+100);
+ ctx.fillStyle=s.accent;ctx.fillRect(80,mottoY-45,920,2);
+ canvasText(ctx,p[8],80,mottoY,920,44,s.foreground,s.font,1.25);
+ ctx.fillStyle=s.accent;ctx.globalAlpha=.13;ctx.fillRect(80,1550,920,220);ctx.globalAlpha=1;
+ canvasText(ctx,'COMING IN 2027',112,1580,856,26,s.foreground,'Arial');
+ canvasText(ctx,state.result.future.name,112,1640,856,48,s.foreground,s.font,1.1);
+ canvasText(ctx,'BLOOM RECAP / A YEAR IN MY LIFE',80,1840,920,24,s.foreground,'Arial');
  return c;
 }
 async function saveNotePNG(){const c=await renderNotePNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2027-NOTE.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
