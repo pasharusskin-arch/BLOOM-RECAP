@@ -41,3 +41,27 @@ function drawAnimatedRecapFrame(ctx,t,data){
  const opacity=1-Math.max(0,Math.min(1,(t-start)/fade,(end-t)/fade));
  ctx.save();ctx.globalAlpha=opacity;ctx.fillStyle=data.s.background;ctx.fillRect(0,0,1080,1920);ctx.restore();
 }
+
+async function recordRecapVideo(onProgress=()=>{}){
+ if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream)throw Error('Этот браузер не поддерживает запись видео.');
+ const data=await prepareVideoFrames(),canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+ const ctx=canvas.getContext('2d');drawAnimatedRecapFrame(ctx,0,data);
+ const types=['video/mp4;codecs=avc1.420034','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+ const stream=canvas.captureStream(30);let recorder;
+ try{
+ for(const mimeType of types){if(!MediaRecorder.isTypeSupported(mimeType))continue;try{recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:6000000});break;}catch(e){}}
+ if(!recorder)throw Error('Нет поддерживаемого формата видео.');
+ return await new Promise((resolve,reject)=>{
+ const chunks=[];let frame=0,timer=0,settled=false;
+ const cleanup=()=>{cancelAnimationFrame(frame);clearTimeout(timer);};
+ const fail=e=>{if(settled)return;settled=true;cleanup();if(recorder.state!=='inactive')recorder.stop();reject(e);};
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ recorder.onerror=e=>fail(e.error||Error('Ошибка записи видео.'));
+ recorder.onstop=()=>{if(settled)return;settled=true;cleanup();const type=recorder.mimeType||chunks[0]?.type||'video/webm';const blob=new Blob(chunks,{type});if(!blob.size){reject(Error('Пустой видеофайл.'));return;}resolve({blob,extension:type.includes('mp4')?'mp4':'webm'});};
+ try{recorder.start(1000);const start=performance.now();
+ const tick=now=>{try{const t=(now-start)/1000;if(t>=RECAP_DURATION){drawAnimatedRecapFrame(ctx,29.999,data);onProgress(1);recorder.stop();return;}drawAnimatedRecapFrame(ctx,t,data);onProgress(t/RECAP_DURATION);frame=requestAnimationFrame(tick);}catch(e){fail(e);}};
+ timer=setTimeout(()=>fail(Error('Запись прервана. Оставь вкладку открытой.')),45000);frame=requestAnimationFrame(tick);
+ }catch(e){fail(e);}
+ });
+ }finally{stream.getTracks().forEach(track=>track.stop());}
+}
