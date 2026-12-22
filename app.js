@@ -71,10 +71,16 @@ function openOutputPreview(format,save){
  const status=document.createElement('p');status.setAttribute('role','status');
  const close=document.createElement('button');close.textContent='Назад';close.onclick=()=>dialog.close();
  const download=document.createElement('button');download.textContent='Сохранить';download.disabled=true;
- dialog.append(title,stage,status,close,download);
+ const edits=document.createElement('div');edits.className='output-edits';
+ const eraRatios={cinema:1080/1920,editorial:820/850,analog:820/900,afterhours:820/780,minimal:700/470};
+ const indices=format==='collage'?photoArchive.map((p,i)=>p?i:null).filter(i=>i!==null):format==='note'?[]:[photoArchive[state.coverIndex]?state.coverIndex:photoArchive.findIndex(Boolean)].filter(i=>i>=0);
+ const ratio=format==='collage'?316/346:format==='poster'?1080/1000:eraRatios[state.style];
+ for(const i of indices){const b=document.createElement('button');b.type='button';b.textContent=format==='collage'?MONTHS[i]:'Кадрировать обложку';b.onclick=()=>editOutputPhoto(format,i,ratio,refresh);edits.append(b);}
+ dialog.append(title,stage,edits,status,close,download);
  dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
  async function refresh(){download.disabled=true;status.textContent='Подготавливаем предпросмотр…';try{const canvas=await outputRenderers[format]();stage.replaceChildren(canvas);status.textContent='';download.disabled=false;}catch(e){status.textContent='Не удалось подготовить изображение.';console.error(e);}}
  download.onclick=async()=>{download.disabled=true;try{await save();status.textContent='Файл подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить файл.';}finally{download.disabled=false;}};
+ if(format==='collage')stage.onclick=e=>{const canvas=stage.querySelector('canvas');if(!canvas||e.target!==canvas)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1080/r.width,y=(e.clientY-r.top)*1920/r.height;const col=Math.floor((x-48)/334),row=Math.floor((y-264)/390);if(col<0||col>2||row<0||row>3)return;const i=row*3+col;if(x-48-col*334>=316||y-264-row*390>=346||!photoArchive[i])return;editOutputPhoto('collage',i,316/346,refresh);};
  refresh();
 }
 for(const [id,format,save] of [['save-era','era',saveEraPNG],['save-poster','poster',savePosterPNG],['save-collage','collage',saveCollagePNG],['save-note-png','note',saveNotePNG],['note-save','note',saveNotePNG]])$(id).onclick=()=>openOutputPreview(format,save);
