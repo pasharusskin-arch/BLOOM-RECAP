@@ -24,3 +24,21 @@
 #recap-preview[data-layout=editorial] #preview-era{order:1;border-top:2px solid currentColor;padding-top:12px;font-weight:400}
 #recap-preview[data-layout=editorial] #preview-description{order:3}
 #recap-preview[data-layout=editorial] #preview-motto{order:4;color:var(--card-accent)}
+
+#recap-preview[data-layout=analog]{background-color:var(--card-bg);background-image:repeating-linear-gradient(0deg,#513a2e08 0px,#513a2e08 1px,transparent 1px,transparent 4px)}
+#recap-preview[data-layout=analog] #preview-photo{aspect-ratio:4/5;flex-shrink:0;width:88%;align-self:center;border:8px solid #f4e9d8;border-bottom-width:24px;box-shadow:2px 6px 12px #513a2e33;transform:rotate(-2deg)}
+#recap-preview[data-layout=analog] #preview-photo img{filter:sepia(.18) saturate(.8) contrast(.94)}
+#recap-preview[data-layout=analog] #preview-era{font-weight:400;margin-top:24px}
+#recap-preview[data-layout=analog] #preview-motto{border-top-style:dashed}
+#recap-preview[data-layout=afterhours]{background:#151515;color:#dedede}
+#recap-preview[data-layout=afterhours] #preview-photo{aspect-ratio:1/1;flex-shrink:0;width:88%;align-self:flex-end;border:1px solid #bfc3ca;box-shadow:-8px 8px 0 #ffffff14}
+#recap-preview[data-layout=afterhours] #preview-photo img{filter:contrast(1.18) saturate(.7)}
+#recap-preview[data-layout=afterhours] #preview-era{font-weight:900;letter-spacing:-.06em;color:#e5e7eb;text-transform:uppercase}
+#recap-preview[data-layout=afterhours] .eyebrow{border-bottom:1px solid #bfc3ca;padding-bottom:12px}
+#recap-preview[data-layout=afterhours] #preview-motto{color:#bfc3ca}
+#recap-preview[data-layout=minimal]{background:#fff;color:#292929}
+#recap-preview[data-layout=minimal] #preview-photo{order:2;aspect-ratio:3/2;flex-shrink:0;width:70%;align-self:flex-start;background:#eee;margin:20px 0}
+#recap-preview[data-layout=minimal] #preview-era{order:1;font-weight:700;letter-spacing:-.06em;margin-top:40px}
+#recap-preview[data-layout=minimal] #preview-description{order:3;max-width:26ch}
+#recap-preview[data-layout=minimal] #preview-motto{order:4;border-top:1px solid #ddd;color:#555}
+#recap-preview[data-layout=minimal] #preview-photo:empty{display:none}
