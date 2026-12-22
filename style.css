@@ -158,3 +158,28 @@
 #era-reveal{margin-top:16px;padding-top:12px}
 #era-name{font-size:clamp(34px,9vw,58px)}
 @media(max-height:700px){#quiz .option{padding:5px;min-height:38px}#quiz .option:has(small){min-height:52px}#quiz .options{gap:4px}#quiz h2{font-size:23px}#story-details dd{font-size:12px}}
+
+/* Final visual polish */
+#quiz[data-step="2"] .option:last-child,#quiz[data-step="9"] .option:last-child{grid-column:1/-1}
+#quiz[data-step="2"] .option{overflow-wrap:normal;hyphens:auto}
+#quiz[data-step="1"] .option{min-height:clamp(62px,11dvh,88px)}
+#quiz[data-step="3"] .option{min-height:clamp(68px,13dvh,105px)}
+#quiz[data-step="5"] .option{min-height:clamp(44px,9dvh,68px)}
+#archive .month-preview:not(:has(img)){flex-direction:column;gap:3px}
+#archive .month-preview:not(:has(img))::before{content:'+';font-size:19px;line-height:1;color:var(--wine)}
+#story-details{gap:clamp(8px,2dvh,20px) 12px}
+#story-details .detail-item:nth-last-child(-n+2){background:#e5e9d5;padding:8px}
+#note #note-save{background:transparent;color:var(--paper);border:1px solid currentColor}
+#style-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+#style-options .style-choice{padding:4px 2px;min-width:0;font-size:clamp(9px,2.5vw,12px);gap:5px;text-align:center}
+.style-mini{width:100%;max-width:76px}
+.style-mini-year{font-size:clamp(12px,4vw,21px)}
+#recap-preview{width:min(100%,290px);min-height:0;margin:0 auto}
+#preview #save-era,#preview #save-poster,#preview #save-collage{background:transparent;border:1px solid var(--ink)}
+#preview #save-note-png{display:none!important}
+#preview #generate-video{background:var(--lime);margin:12px 0}
+#inline-crops{margin:16px 0}
+#inline-crops .crop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#inline-crops button{border:1px solid #b9b0a7;background:transparent;color:var(--ink);padding:5px;font-size:12px}
+#inline-crops img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:4px}
+#inline-crops select{font:inherit;width:100%;padding:8px;margin:6px 0 10px}
