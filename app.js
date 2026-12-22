@@ -30,3 +30,5 @@ function renderPreview(){
  $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';b.textContent=s.name;b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();};$('style-options').append(b);}
 }
 $('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
+
+$('save-era').onclick=async()=>{const b=$('save-era'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем изображение…';try{await saveEraPNG();status.textContent='Карточка подготовлена к сохранению.';}catch(e){status.textContent='Не удалось сохранить карточку. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
