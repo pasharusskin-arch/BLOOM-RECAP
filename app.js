@@ -32,3 +32,6 @@ function renderPreview(){
 $('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
 
 $('save-era').onclick=async()=>{const b=$('save-era'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем изображение…';try{await saveEraPNG();status.textContent='Карточка подготовлена к сохранению.';}catch(e){status.textContent='Не удалось сохранить карточку. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
+
+$('save-poster').style.marginTop='12px';
+$('save-poster').onclick=async()=>{const b=$('save-poster'),status=$('export-status');b.disabled=true;status.textContent='Подготавливаем кинопостер…';try{await savePosterPNG();status.textContent='Кинопостер подготовлен к сохранению.';}catch(e){status.textContent='Не удалось сохранить кинопостер. Попробуй ещё раз.';console.error(e);}finally{b.disabled=false;}};
