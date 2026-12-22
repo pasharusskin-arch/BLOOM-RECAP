@@ -14,7 +14,7 @@ function renderResults(){
  $('result-name').textContent=past.name;$('result-description').textContent=p[0];$('story-title').textContent=p[6];
  const genre=questions[0][4][state.answers[0][0]][0];
  const fields=[['Жанр',genre],['Сюжет',p[1]],['Суперспособность',p[2]],['Побочный эффект',p[3]],['Открытие',p[4]],['Зона роста',p[5]],['Следующая эпоха',future.name],['Девиз',p[8]]];
- $('story-details').replaceChildren();for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;$('story-details').append(dt,dd);}
+ $('story-details').replaceChildren();for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;const item=document.createElement('div');item.className='detail-item';item.append(dt,dd);$('story-details').append(item);}
  const wishes=state.answers[8];const direct=wishes.some(i=>ERA_MAP[8][i][0]===ERA_IDS.indexOf(future.id));const secondary=wishes.some(i=>ERA_MAP[8][i][1]===ERA_IDS.indexOf(future.id));
  $('note-message').textContent=n[7][direct?0:secondary?1:2];$('note-motto').textContent=n[8];$('next-era').textContent=future.name;
 }
