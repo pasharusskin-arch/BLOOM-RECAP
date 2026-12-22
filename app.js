@@ -43,3 +43,14 @@ $('save-note-png').style.marginTop='12px';
 async function exportNoteFrom(button,status){button.disabled=true;status.textContent='Подготавливаем послание…';try{await saveNotePNG();status.textContent='Послание подготовлено к сохранению.';}catch(e){status.textContent='Не удалось сохранить послание. Попробуй ещё раз.';console.error(e);}finally{button.disabled=false;}}
 $('save-note-png').onclick=()=>exportNoteFrom($('save-note-png'),$('export-status'));
 $('note-save').onclick=()=>exportNoteFrom($('note-save'),$('note-status'));
+
+let recapVideoURL=null;
+$('generate-video').onclick=async()=>{
+ const b=$('generate-video'),p=$('video-progress'),v=$('video-preview'),link=$('video-download'),status=$('video-status');
+ b.disabled=true;p.hidden=false;p.value=0;status.textContent='Создаём ролик. Оставь экран открытым примерно на 30 секунд.';
+ v.pause();v.removeAttribute('src');v.load();v.hidden=true;link.hidden=true;
+ if(recapVideoURL){URL.revokeObjectURL(recapVideoURL);recapVideoURL=null;}
+ try{const result=await recordRecapVideo(value=>{p.value=value;});recapVideoURL=URL.createObjectURL(result.blob);v.src=recapVideoURL;v.hidden=false;link.href=recapVideoURL;link.download='BLOOM-RECAP-2026.'+result.extension;link.hidden=false;status.textContent='Ролик готов. Формат: '+result.extension.toUpperCase()+'.';}
+ catch(e){status.textContent=e.message||'Не удалось создать видео.';console.error(e);}
+ finally{b.disabled=false;p.hidden=true;}
+};
