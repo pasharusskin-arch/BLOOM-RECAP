@@ -25,18 +25,23 @@ async function renderEraPNG(){
 async function saveEraPNG(){const c=await renderEraPNG();const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-ERA.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
 async function renderPosterPNG(){
- const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],photo=outputCover('poster');
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;
+ const ctx=c.getContext('2d'),s=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],photo=outputCover('poster');
  ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,1920);
- if(photo){await canvasPhoto(ctx,photo,0,0,1080,1000);const g=ctx.createLinearGradient(0,600,0,1000);g.addColorStop(0,'transparent');g.addColorStop(1,s.background);ctx.fillStyle=g;ctx.fillRect(0,600,1080,400);}
- else{ctx.fillStyle=s.accent;ctx.globalAlpha=.16;ctx.fillRect(72,180,936,680);ctx.globalAlpha=1;}
- ctx.fillStyle=s.background;ctx.fillRect(0,0,1080,120);canvasText(ctx,'BLOOM / RECAP • A YEAR IN MY LIFE',72,48,936,30,s.foreground,'Arial');
- let y=canvasText(ctx,'2026.',72,1020,936,190,s.foreground,s.font,1)+20;
- y=canvasText(ctx,p[6],72,y,936,62,s.foreground,s.font,1.12)+30;
+ if(photo){await canvasPhoto(ctx,photo,0,120,1080,1000);}
+ else{ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=s.accent;ctx.fillRect(0,120,1080,1000);ctx.restore();canvasText(ctx,'2026',72,430,936,220,s.foreground,s.font,1);}
+ canvasText(ctx,'BLOOM / RECAP',72,42,936,30,s.foreground,'Arial');
+ ctx.strokeStyle=s.accent;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(72,1152);ctx.lineTo(1008,1152);ctx.stroke();
  const phrase=state.custom.trim()||questions[5][4][state.answers[5][0]]||'';
- y=canvasText(ctx,phrase,72,y,936,38,s.foreground,'Arial',1.25);
- ctx.strokeStyle=s.accent;ctx.beginPath();ctx.moveTo(72,1690);ctx.lineTo(1008,1690);ctx.stroke();
- canvasText(ctx,questions[0][4][state.answers[0][0]][0]+' / '+state.result.past.name,72,1720,936,34,s.foreground,'Arial',1.2);
- canvasText(ctx,'COMING IN 2027 / '+state.result.future.name,72,1830,936,26,s.foreground,'Arial');return c;
+ let y=canvasText(ctx,'2026.',72,1180,936,128,s.foreground,s.font,1)+12;
+ function fit(value,size,min,space,font,leading){while(size>min){ctx.font=size+'px '+font;if(wrapCanvas(ctx,value,936).length*size*leading<=space)break;size-=2;}return size;}
+ const titleSize=fit(p[6],60,38,190,s.font,1.1);
+ y=canvasText(ctx,p[6],72,y,936,titleSize,s.foreground,s.font,1.1)+20;
+ const phraseSize=fit(phrase,38,24,Math.max(80,1690-y), 'Arial',1.2);
+ canvasText(ctx,phrase,72,y,936,phraseSize,s.foreground,'Arial',1.2);
+ ctx.strokeStyle=s.accent;ctx.beginPath();ctx.moveTo(72,1710);ctx.lineTo(1008,1710);ctx.stroke();
+ canvasText(ctx,questions[0][4][state.answers[0][0]][0]+' / '+state.result.past.name,72,1740,936,30,s.foreground,'Arial',1.2);
+ canvasText(ctx,'COMING IN 2027 / '+state.result.future.name,72,1840,936,26,s.foreground,'Arial');return c;
 }
 async function savePosterPNG(){const c=await renderPosterPNG();const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2026-POSTER.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
