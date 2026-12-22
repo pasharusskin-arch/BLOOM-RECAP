@@ -44,3 +44,18 @@
 #recap-preview[data-layout=minimal] #preview-photo:empty{display:none}
 
 #generate-video{margin-top:12px}#video-progress{width:100%;margin-top:16px;accent-color:var(--wine)}#video-preview{display:block;width:100%;max-height:70dvh;background:var(--ink);margin-top:16px}#video-download{display:block;padding:18px;margin-top:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}#video-status{overflow-wrap:anywhere}
+
+/* Mobile questionnaire: compact, readable and safe-area aware. */
+.back{color:inherit;min-width:44px;min-height:44px;-webkit-appearance:none;appearance:none}
+#quiz{gap:16px;padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px))}
+#quiz header{min-height:44px}
+#quiz h2{font-size:clamp(28px,7.5vw,42px);margin:10px 0}
+#quiz h2+p{font-size:15px;line-height:1.4;margin:8px 0 0}
+#quiz .options{gap:8px;margin-top:16px}
+#quiz .option{min-height:52px;padding:12px 10px;font-size:15px;line-height:1.3}
+#quiz .option:has(small){min-height:76px}
+#quiz .option small{font-size:13px;margin-top:5px}
+#quiz footer{position:sticky;bottom:0;background:var(--paper);padding:10px 0 max(8px,env(safe-area-inset-bottom));z-index:2}
+#quiz footer>button{min-height:48px;padding:14px 16px}
+#quiz #status:empty{display:none}
+@media(max-width:380px){#quiz{padding-left:16px;padding-right:16px}#quiz .option{font-size:14px}}
