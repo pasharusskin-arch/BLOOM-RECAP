@@ -39,7 +39,7 @@ function renderArchive(){
  else{preview.textContent=EMPTY_MONTHS[i%EMPTY_MONTHS.length];}
  preview.onclick=()=>input.click();input.onchange=async()=>{if(!input.files.length)return;try{await setMonthPhoto(i,input.files[0]);renderArchive();}catch(e){document.getElementById('photo-status').textContent=e.message;}};
  cell.append(preview,input);
- if(photo){const replace=document.createElement('button');replace.type='button';replace.textContent='Заменить';replace.style.cssText='width:100%;padding:8px 0;border:0;background:none;color:inherit;font-size:12px';replace.onclick=()=>input.click();cell.append(replace);}
+
  grid.append(cell);
  });
 }
