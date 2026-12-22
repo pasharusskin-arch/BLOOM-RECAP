@@ -1,7 +1,7 @@
 'use strict';
 const RECAP_DURATION=30;
 async function prepareVideoFrames(){
- const images=await Promise.all(photoArchive.map(async p=>{if(!p)return null;const img=new Image();img.src=p.url;await img.decode();return {img,x:p.x,y:p.y,zoom:p.zoom||1};}));
+ const images=await Promise.all(photoArchive.map(async (_,i)=>{const p=outputPhoto('video',i);if(!p)return null;const img=new Image();img.src=p.url;await img.decode();return {img,x:p.x,y:p.y,zoom:p.zoom||1};}));
  const s=RECAP_STYLES[state.style],past=state.result.past,future=state.result.future;
  const selected=q=>state.answers[q].map(i=>questions[q][4][i]).filter(Boolean).map(v=>Array.isArray(v)?v[0]:v);
  return {images,s,past,future,events:selected(1),emotions:selected(3),phrase:state.custom.trim()||selected(5)[0]||'',message:document.getElementById('note-message').textContent};
