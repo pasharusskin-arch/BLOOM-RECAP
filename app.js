@@ -20,3 +20,13 @@ function renderResults(){
 }
 $('details-next').onclick=()=>show('details');$('details-back').onclick=()=>show('era-result');$('note-next').onclick=()=>show('note');$('note-back').onclick=()=>show('details');
 $('note-save').onclick=()=>{const text=[$('note-message').textContent,$('note-motto').textContent,$('next-era').textContent].join('\n\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BLOOM-RECAP-2027.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('note-status').textContent='Послание подготовлено к сохранению.';};
+
+state.style='cinema';
+function renderPreview(){
+ const preset=RECAP_STYLES[state.style],p=ERA_LIBRARY[state.result.past.id],card=$('recap-preview');
+ card.dataset.layout=preset.layout;card.style.setProperty('--card-bg',preset.background);card.style.setProperty('--card-fg',preset.foreground);card.style.setProperty('--card-accent',preset.accent);card.style.setProperty('--card-font',preset.font);
+ $('preview-era').textContent=state.result.past.name;$('preview-description').textContent=p[0];$('preview-motto').textContent=p[8];
+ $('preview-photo').replaceChildren();const photo=photoArchive.find(Boolean);if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';img.style.objectPosition=photo.x+'% '+photo.y+'%';$('preview-photo').append(img);}
+ $('style-options').replaceChildren();for(const [id,s] of Object.entries(RECAP_STYLES)){const b=document.createElement('button');b.className='option style-choice';b.textContent=s.name;b.setAttribute('aria-pressed',String(id===state.style));b.onclick=()=>{state.style=id;renderPreview();};$('style-options').append(b);}
+}
+$('preview-next').onclick=()=>{renderPreview();show('preview');};$('preview-back').onclick=()=>show('note');
